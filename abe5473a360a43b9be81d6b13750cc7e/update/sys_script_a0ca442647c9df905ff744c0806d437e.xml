@@ -1,0 +1,105 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update sys_domain="global" table="sys_script">
+    <sys_script action="INSERT_OR_UPDATE">
+        <abort_action>false</abort_action>
+        <access>package_private</access>
+        <action_delete>false</action_delete>
+        <action_insert>true</action_insert>
+        <action_query>false</action_query>
+        <action_update>true</action_update>
+        <active>true</active>
+        <add_message>false</add_message>
+        <advanced>true</advanced>
+        <change_fields>false</change_fields>
+        <client_callable>false</client_callable>
+        <collection>acn_cif_acn_cif_profile</collection>
+        <condition>current.isNewRecord() || current.interface_id.changes()</condition>
+        <description/>
+        <execute_function>false</execute_function>
+        <filter_condition/>
+        <is_rest>false</is_rest>
+        <message/>
+        <name>CIF validate interface_id</name>
+        <order>100</order>
+        <priority>100</priority>
+        <rest_method/>
+        <rest_method_text/>
+        <rest_service/>
+        <rest_service_text/>
+        <rest_variables/>
+        <role_conditions/>
+        <script><![CDATA[(function executeRule(current, previous /*null when async*/) 
+{
+    var PATTERN = /^[a-z][a-z0-9_]{1,39}$/;
+
+    function wasEverActive() 
+	{       
+		if (previous && previous.getValue('status') == 'active') return true;
+        
+		var audit = new GlideRecord('sys_audit');
+        audit.addQuery('tablename', 'acn_cif_profile');
+        audit.addQuery('documentkey', current.getUniqueValue());
+        audit.addQuery('fieldname', 'status');
+        audit.addQuery('newvalue', 'active');
+        audit.setLimit(1);
+        audit.query();
+
+        return audit.hasNext();
+    }
+
+    function foundDuplicate(id) 
+	{
+        var gr = new GlideRecord('acn_cif_profile');
+        gr.addQuery('interface_id', id);    
+		if (!current.isNewRecord()) gr.addQuery('sys_id', '!=', current.getUniqueValue());
+        gr.setLimit(1);
+        gr.query();
+
+        return gr.next() ? (gr.getValue('name') || gr.getUniqueValue()) : '';
+    }
+
+    function refuse(msg) 
+	{
+        gs.addErrorMessage(msg);
+        current.setAbortAction(true);
+    }
+
+    var raw = current.getValue('interface_id') || '';
+    var id = raw.trim();
+
+    if (id !== raw) current.setValue('interface_id', id);
+
+    // 1. read-only once the profile has been activated (D-54)
+    if (!current.isNewRecord() && wasEverActive())
+        return refuse('Interface ID cannot be changed once the profile has been activated. ' +
+            'Create a new profile if a different technical code is needed.');
+
+    // 2. format
+    if (!PATTERN.test(id))
+        return refuse('Interface ID "' + id + '" is not valid. Use 2–40 characters: lowercase letters, digits and underscore, starting with a letter, no spaces (e.g. pipeline, sap_orders). ' +
+            'The readable name goes into the Name field.');
+
+    // 3. uniqueness
+    if (foundDuplicate(id)) refuse('Interface ID "' + id + '" is already used by profile "' + other + '".');
+
+}
+)(current, previous);]]></script>
+        <sys_class_name>sys_script</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-11 22:02:49</sys_created_on>
+        <sys_domain>global</sys_domain>
+        <sys_domain_path>/</sys_domain_path>
+        <sys_id>a0ca442647c9df905ff744c0806d437e</sys_id>
+        <sys_mod_count>1</sys_mod_count>
+        <sys_name>CIF validate interface_id</sys_name>
+        <sys_overrides/>
+        <sys_package display_value="Common Integration Framework" source="acn_cif">abe5473a360a43b9be81d6b13750cc7e</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="Common Integration Framework">abe5473a360a43b9be81d6b13750cc7e</sys_scope>
+        <sys_update_name>sys_script_a0ca442647c9df905ff744c0806d437e</sys_update_name>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-11 22:17:54</sys_updated_on>
+        <template/>
+        <when>before</when>
+    </sys_script>
+    <sys_translated_text action="delete_multiple" query="documentkey=a0ca442647c9df905ff744c0806d437e"/>
+</record_update>
