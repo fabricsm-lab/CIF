@@ -59,7 +59,7 @@ CIF developers **do not build or deploy Pontis** releases but they can pair one 
 their PDI only for testing purposes. Such pairing process to driven by **Pontis** owner repo providing 
 the endpoint and pairing access code.
 
-Actions that needs to be done a CIF developer:
+Actions that needs to be done a CIF developer to have an up2date backend system for testing:
 - **Which version am I using?** The agent record on your PDI shows the node's versions (Pontis, SMEasy, Karaf,
   contract) from the heartbeat; the release notes are in the Pontis repository (`changelog.txt`, GitHub Releases).
 - **New Pontis release:** the Pontis team deploys it on all nodes and announces it with the release notes.
