@@ -1,20 +1,52 @@
 # CIF – Common Integration Framework for ServiceNow
 
-CIF is a ServiceNow scoped application (`acn_cif`) that lets administrators define, run and monitor integrations
-between ServiceNow and external systems **by configuration**: interface profiles, messages, attributes, trigger
-rules, mappings and transformations, instead of custom code per interface.
+**CIF** is a **ServiceNow** scoped application (`acn_cif`) that lets administrators define, 
+run and monitor integrations between ServiceNow and external systems **by configuration**: 
+interface profiles, messages, attributes, trigger rules, mappings and transformations, 
+instead of custom code per interface.
 
-CIF works together with **Pontis**, an Apache Karaf / Apache Camel backend (repository
-[`fabricsm-lab/Pontis`](https://github.com/fabricsm-lab/Pontis)) that connects to the external systems.
-There is no MID Server in the design.
+**CIF** works together with **Pontis**, an Apache Karaf / Apache Camel backend (repository
+[`fabricsm-lab/Pontis`](https://github.com/fabricsm-lab/Pontis)) that connects to the 
+external systems and able to orchestrate different type of actions. 
+There is no MID Server needed, either in this design or in the future deliveries around the solution.
 
+### How it works
+
+```mermaid
+flowchart LR
+    SN["<b>ServiceNow · CIF</b><br/>configuration · mapping<br/>monitoring · console"]
+    PO["<b>Pontis</b><br/>Karaf / Camel backend<br/>transformations · connectors"]
+    EXT["<b>External systems</b><br/>REST · SOAP · JDBC<br/>SFTP · TMF APIs"]
+    SN <-->|"async: ECC Queue (pull)<br/>sync: HTTPS"| PO
+    PO <-->|"connectors"| EXT
+    classDef cif fill:#efe7fb,stroke:#6b3fa0,stroke-width:2px,color:#1f1440
+    classDef pon fill:#f6e9fb,stroke:#9b3fbf,stroke-width:2px,color:#1f1440
+    classDef ext fill:#ffffff,stroke:#2a1f4d,stroke-width:1px,color:#1f1440
+    class SN cif
+    class PO pon
+    class EXT ext
 ```
-ServiceNow (CIF)                              Pontis (Karaf / Camel)                External systems
- trigger rule → mapping → envelope ──ECC Queue──▶ claim → transform → connector ──▶  REST, SOAP, JDBC,
- response mapping ◀── /complete ◀───────────────  response ◀─────────────────────    SFTP, TMF APIs …
- /sync, /heartbeat, /catalog, pairing ◀── CIF REST API 1.0 ──▶ sync / management endpoints
-```
 
+ss**Asynchronous message** (the main flow). **Pontis** pulls the work from the instance over HTTPS, 
+so this channel needs no inbound connection to **Pontis**. Synchronous messages (forms, lookups) 
+go directly from **ServiceNow** to the **Pontis** HTTPS endpoint and are answered in the same call.
+
+```mermaid
+sequenceDiagram
+    autonumber
+    participant R as Target record
+    participant C as CIF
+    participant Q as ECC Queue
+    participant P as Pontis
+    participant E as External system
+    R->>C: trigger rule fires
+    C->>Q: request mapping → envelope (output record)
+    P->>Q: claim (pull over HTTPS 443)
+    P->>E: transformation + connector call
+    E-->>P: answer
+    P->>C: complete (response envelope)
+    C->>R: response mapping updates the record
+```
 ## Contents of this repository
 
 | Path | Content |
