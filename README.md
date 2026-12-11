@@ -16,7 +16,7 @@ There is no MID Server needed for any integration driven by CIF and Pontis.
 
 ```mermaid
 flowchart LR
-    SN["<b>ServiceNow · CIF</b><br/>configuration · mapping<br/>monitoring · console"]
+    SN["ServiceNow <b>CIF</b><br/>configuration · mapping<br/>monitoring · console"]
     PO["<b>Pontis</b><br/>Karaf / Camel backend<br/>transformations · connectors"]
     EXT["<b>External systems</b><br/>REST · SOAP · JDBC<br/>SFTP · TMF APIs"]
     SN <-->|"async: ECC Queue (pull)<br/>sync: HTTPS"| PO
@@ -29,9 +29,9 @@ flowchart LR
     class EXT ext
 ```
 
-**Asynchronous message** (the main flow). **Pontis** pulls the work from the instance over HTTPS,
-so this channel needs no inbound connection to **Pontis**. Synchronous messages (forms, lookups)
-go directly from **ServiceNow** to the **Pontis** HTTPS endpoint and are answered in the same call.
+The primary flow is driven by **Asynchronous** messages: **Pontis** pulls the work from the instance over HTTPS,
+so this channel needs no inbound connection to **Pontis**. **Synchronous** messages (forms, lookups)
+go directly from **ServiceNow** to **Pontis** HTTPS endpoint and are answered in the same call.
 
 ```mermaid
 sequenceDiagram
@@ -43,7 +43,7 @@ sequenceDiagram
     participant E as External system
     R->>C: trigger rule fires
     C->>Q: request mapping → envelope (output record)
-    P->>Q: claim (pull over HTTPS 443)
+    P->>Q: claim (pull over HTTPS)
     P->>E: transformation + connector call
     E-->>P: answer
     P->>C: complete (response envelope)
