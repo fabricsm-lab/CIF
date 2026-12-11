@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sys_kmf_module_key_policy">
+    <sys_kmf_module_key_policy action="DELETE">
+        <crypto_module display_value="com_glide_security_oauth_jwt_signing">5520d875ff32221099cfffffffffff8e</crypto_module>
+        <key_type display_value="Private Signature Generation Key">eacabf24c7003300af4d43c6f0976341</key_type>
+        <last_enforced>2026-12-11 18:27:09</last_enforced>
+        <result>reject</result>
+        <sys_class_name>sys_kmf_module_key_policy</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-11 18:27:09</sys_created_on>
+        <sys_id>d81f17564745df905ff744c0806d439a</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name/>
+        <sys_package display_value="Common Integration Framework" source="acn_cif">abe5473a360a43b9be81d6b13750cc7e</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="Common Integration Framework">abe5473a360a43b9be81d6b13750cc7e</sys_scope>
+        <sys_update_name>sys_kmf_module_key_policy_d81f17564745df905ff744c0806d439a</sys_update_name>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-11 18:27:09</sys_updated_on>
+    </sys_kmf_module_key_policy>
+    <sys_update_version action="INSERT_OR_UPDATE">
+        <action>DELETE</action>
+        <application display_value="Common Integration Framework">abe5473a360a43b9be81d6b13750cc7e</application>
+        <file_path/>
+        <instance_id>ebf9aa913b68979ca36804e0b5e45ab1</instance_id>
+        <instance_name>dev481076</instance_name>
+        <merge_base/>
+        <name>sys_kmf_module_key_policy_d81f17564745df905ff744c0806d439a</name>
+        <payload><![CDATA[<?xml version="1.0" encoding="UTF-8"?><record_update table="sys_kmf_module_key_policy"><sys_kmf_module_key_policy action="INSERT_OR_UPDATE"><crypto_module display_value="com_glide_security_oauth_jwt_signing">5520d875ff32221099cfffffffffff8e</crypto_module><key_type display_value="Private Signature Generation Key">eacabf24c7003300af4d43c6f0976341</key_type><last_enforced>2026-12-11 18:27:09</last_enforced><result>reject</result><sys_class_name>sys_kmf_module_key_policy</sys_class_name><sys_created_by>admin</sys_created_by><sys_created_on>2026-12-11 18:27:09</sys_created_on><sys_id>d81f17564745df905ff744c0806d439a</sys_id><sys_mod_count>0</sys_mod_count><sys_name/><sys_package display_value="Common Integration Framework" source="acn_cif">abe5473a360a43b9be81d6b13750cc7e</sys_package><sys_policy/><sys_scope display_value="Common Integration Framework">abe5473a360a43b9be81d6b13750cc7e</sys_scope><sys_update_name>sys_kmf_module_key_policy_d81f17564745df905ff744c0806d439a</sys_update_name><sys_updated_by>admin</sys_updated_by><sys_updated_on>2026-12-11 18:27:09</sys_updated_on></sys_kmf_module_key_policy></record_update>]]></payload>
+        <payload_hash>1652839647</payload_hash>
+        <record_name/>
+        <reverted_from/>
+        <source>20c199de47819f905ff744c0806d43e5</source>
+        <source_table>sys_update_set</source_table>
+        <state>previous</state>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-11 18:27:09</sys_created_on>
+        <sys_id>d41f17564745df905ff744c0806d439f</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_recorded_at>1a2665bec140000001</sys_recorded_at>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-11 18:27:09</sys_updated_on>
+        <type>Crypto Module Key Policy</type>
+        <update_guid>541f17560845df90226612bcb02d2a9e</update_guid>
+        <update_guid_history>541f17560845df90226612bcb02d2a9e:1652839647</update_guid_history>
+    </sys_update_version>
+    <sys_metadata_delete action="INSERT_OR_UPDATE">
+        <sys_audit_delete/>
+        <sys_class_name>sys_metadata_delete</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-11 18:27:56</sys_created_on>
+        <sys_db_object display_value="" name="sys_kmf_module_key_policy">sys_kmf_module_key_policy</sys_db_object>
+        <sys_id>2655ece7cdf5400790d0f0c0290f6e31</sys_id>
+        <sys_metadata>d81f17564745df905ff744c0806d439a</sys_metadata>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name/>
+        <sys_package display_value="Common Integration Framework" source="acn_cif">abe5473a360a43b9be81d6b13750cc7e</sys_package>
+        <sys_parent/>
+        <sys_policy/>
+        <sys_scope display_value="Common Integration Framework">abe5473a360a43b9be81d6b13750cc7e</sys_scope>
+        <sys_scope_delete display_value="Common Integration Framework">046c1851e35147a1838960819e2d6ef1</sys_scope_delete>
+        <sys_update_name>sys_kmf_module_key_policy_d81f17564745df905ff744c0806d439a</sys_update_name>
+        <sys_update_version display_value="sys_kmf_module_key_policy_d81f17564745df905ff744c0806d439a">d41f17564745df905ff744c0806d439f</sys_update_version>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-11 18:27:56</sys_updated_on>
+    </sys_metadata_delete>
+</record_update>
