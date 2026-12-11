@@ -36,6 +36,7 @@
         </element>
         <element default="10" label="Attachment Max Size (MB)" max_length="255" name="attachment_max_size" type="integer"/>
         <element label="Rate Limit" max_length="40" name="rate_limit" type="integer"/>
+        <element default="1" label="Version" max_length="255" name="version" type="integer"/>
         <element choice="3" default="activemq" label="Transport" mandatory="true" max_length="255" name="transport" type="choice">
             <choice>
                 <element inactive_on_update="false" label="ActiveMQ" sequence="0" value="activemq"/>
