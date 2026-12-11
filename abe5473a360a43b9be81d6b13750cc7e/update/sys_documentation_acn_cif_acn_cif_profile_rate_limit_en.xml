@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update>
+    <sys_documentation element="rate_limit" label="Rate Limit" language="en" table="acn_cif_acn_cif_profile">
+        <sys_documentation action="INSERT_OR_UPDATE">
+            <element>rate_limit</element>
+            <help/>
+            <hint/>
+            <label>Rate Limit</label>
+            <language>en</language>
+            <name>acn_cif_acn_cif_profile</name>
+            <plural/>
+            <sys_class_name>sys_documentation</sys_class_name>
+            <sys_created_by>admin</sys_created_by>
+            <sys_created_on>2026-12-11 21:31:28</sys_created_on>
+            <sys_mod_count>3</sys_mod_count>
+            <sys_name>Rate Limit</sys_name>
+            <sys_package display_value="Common Integration Framework" source="acn_cif">abe5473a360a43b9be81d6b13750cc7e</sys_package>
+            <sys_policy/>
+            <sys_scope display_value="Common Integration Framework">abe5473a360a43b9be81d6b13750cc7e</sys_scope>
+            <sys_update_name>sys_documentation_acn_cif_acn_cif_profile_rate_limit_en</sys_update_name>
+            <sys_updated_by>admin</sys_updated_by>
+            <sys_updated_on>2026-12-11 21:31:31</sys_updated_on>
+            <url/>
+            <url_target/>
+        </sys_documentation>
+    </sys_documentation>
+</record_update>
