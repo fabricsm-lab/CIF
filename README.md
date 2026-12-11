@@ -2,13 +2,15 @@
 
 <h1 align="center">CIF – Common Integration Framework for ServiceNow</h1>
 
-CIF is a ServiceNow scoped application (`acn_cif`) that lets administrators define, run and monitor integrations
-between ServiceNow and external systems **by configuration**: interface profiles, messages, attributes, trigger
-rules, mappings and transformations, instead of custom code per interface.
+**CIF** is a **ServiceNow** scoped application (`acn_cif`) that lets administrators define,
+run and monitor integrations between ServiceNow and external systems **by configuration**:
+interface profiles, messages, attributes, trigger rules, mappings and transformations,
+instead of custom code per interface.
 
-CIF works together with **Pontis**, an Apache Karaf / Apache Camel backend (repository
-[`fabricsm-lab/Pontis`](https://github.com/fabricsm-lab/Pontis)) that connects to the external systems.
-There is no MID Server in the design.
+**CIF** works together with **Pontis**, an Apache Karaf / Apache Camel backend (repository
+[`fabricsm-lab/Pontis`](https://github.com/fabricsm-lab/Pontis)) that connects **ServiceNow** 
+to the external systems (cloud or onprem), and capable to orchestrate different type of I/O actions.
+There is no MID Server needed for any integration driven by CIF and Pontis.
 
 ### How it works
 
@@ -27,7 +29,9 @@ flowchart LR
     class EXT ext
 ```
 
-**Asynchronous message** (the main flow). Pontis pulls the work from the instance over HTTPS 443, so this channel needs no inbound connection to Pontis. Synchronous messages (forms, lookups) go directly from ServiceNow to the Pontis HTTPS endpoint and are answered in the same call.
+**Asynchronous message** (the main flow). **Pontis** pulls the work from the instance over HTTPS,
+so this channel needs no inbound connection to **Pontis**. Synchronous messages (forms, lookups)
+go directly from **ServiceNow** to the **Pontis** HTTPS endpoint and are answered in the same call.
 
 ```mermaid
 sequenceDiagram
