@@ -36,7 +36,7 @@ repository as the single source of truth.
 ## 3. When a PDI is reclaimed or must be rebuilt
 
 What is lost with a PDI: everything that was **not committed** from Studio, test data, credentials and the
-pairing with the **Pontis** node. Everything committed is safe in this repository – including unfinished feature
+pairing with the Pontis node. Everything committed is safe in this repository – including unfinished feature
 branches.
 
 1. Request a new PDI on the same release (the instance name may change).
@@ -53,14 +53,33 @@ Prevention: commit at least daily (small commits on your feature branch are fine
 at least once a week. API traffic – the Pontis heartbeat, SMEasy commands, integrations – does **not** count as
 activity.
 
-## 4. Picking up a story
+## 4. Pontis backend you develop against
+
+CIF developers **do not build or deploy Pontis** releases but they can pair one **Pontis** instance with 
+their PDI only for testing purposes. Such pairing process to driven by **Pontis** owner repo providing 
+the endpoint and pairing access code.
+
+Actions that needs to be done a CIF developer:
+- **Which version am I using?** The agent record on your PDI shows the node's versions (Pontis, SMEasy, Karaf,
+  contract) from the heartbeat; the release notes are in the Pontis repository (`changelog.txt`, GitHub Releases).
+- **New Pontis release:** the Pontis team deploys it on all nodes and announces it with the release notes.
+  Nothing to do on the PDIs, except re-testing what the release notes say changed.
+- **Contract:** CIF and Pontis meet only through the CIF ↔ Pontis contract (`res/cif/API.md`,
+  `envelope.schema.json`, contract version `1.0`). A change of the contract is agreed by both teams first, 
+  recorded as a decision, and released on both sides together.
+- **Something in Pontis does not work as the contract says:** open an issue in
+  [`fabricsm-lab/Pontis`](https://github.com/fabricsm-lab/Pontis/issues) with the correlation id, the agent and the time; do not work around it in CIF.
+- **Need a Pontis feature that is not released yet:** use the simulator profile, sample envelopes or a test
+  script (see *Parallel work* in the story) until it is released.
+
+## 5. Picking up a story
 
 1. Take a story of the current sprint (filter `is:open type:Story label:sprint-<n>`), preferably from your lane
    (`label:lane-<X>`). Read *What to build*, *Acceptance criteria* and *Parallel work*.
 2. Assign it to yourself and move it to **In progress** in the Project.
 3. Ask in the story (comment) if anything is unclear – do not guess on contract or data model questions.
 
-## 5. Branches
+## 6. Branches
 
 - One story = one branch, created from an up-to-date `main` in ServiceNow Studio:
   1. *Source control → Switch branch → `main`*, then *Apply remote changes*;
@@ -69,13 +88,13 @@ activity.
 - Never commit directly to `main`.
 - Only one branch is active on a PDI. Before switching branches, commit or stash your local changes.
 
-## 6. Commits
+## 7. Commits
 
 - Commit from Studio (*Source control → Commit changes*) several times a day.
 - Message: `<story> <what changed>` – e.g. `S1.2 add profile columns and interface_id validation`.
 - Check the file list before committing: only records of your story, nothing unrelated.
 
-## 7. Pull requests
+## 8. Pull requests
 
 1. On GitHub: *Compare & pull request* → base `main`.
 2. Title: `<story> <story title>`; description: what was done, how it was tested, `Closes #<issue number>`.
@@ -86,14 +105,14 @@ activity.
 
 Keep branches short-lived (1–3 days). The longer a branch lives, the more likely a conflict.
 
-## 8. Staying in sync
+## 9. Staying in sync
 
 - Every morning, and before every new branch: `main` + *Apply remote changes*.
 - Need something that was merged to `main` while you are on a feature branch? On GitHub, *Update branch* on your
   pull request (or merge `main` into your branch), then *Apply remote changes* on your PDI.
 - Files added directly on GitHub (docs, templates): *Apply remote changes* before your next commit.
 
-## 9. Who changes what
+## 10. Who changes what
 
 - **Data model** (tables, columns, choices, indexes): only the owner of the data model lane, or with their agreement.
 - **Shared Script Includes** (`CIFApi`, `CIFBackendClient`, outbound pipeline interfaces): signature changes are
@@ -102,14 +121,14 @@ Keep branches short-lived (1–3 days). The longer a branch lives, the more like
 - **Outside the scope `acn_cif`** (global business rules, system settings): not tracked by Git; agree first and
   document it in the story.
 
-## 10. Do not edit by hand
+## 11. Do not edit by hand
 
 - The application folder `abe5473a360a43b9be81d6b13750cc7e/` and `sn_source_control.properties` are written by
   ServiceNow. Change them only through Studio.
 - Merge conflicts in these files: resolve them together with the other developer, keep one version of the record,
   then *Apply remote changes* on both PDIs and check the result.
 
-## 11. Definition of done
+## 12. Definition of done
 
 - [ ] Acceptance criteria of the story pass.
 - [ ] Tests of the story added (ATF) or a documented manual test in the PR.
@@ -117,7 +136,7 @@ Keep branches short-lived (1–3 days). The longer a branch lives, the more like
 - [ ] Merged to `main` through a reviewed PR; story closed.
 - [ ] Specification updated if the design changed (`res/cif/*.md` in Pontis, decision recorded).
 
-## 12. Security
+## 13. Security
 
 - No passwords, tokens, client data or instance URLs with credentials in the application, commits, issues or
   screenshots.

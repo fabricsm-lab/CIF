@@ -1,16 +1,14 @@
 <p align="center"><img src="CIF-Logo.jpg" alt="CIF logo" width="160"></p>
 
-<h1 align="center">CIF - Common Integration Framework for ServiceNow</h1>
+<h1 align="center">CIF – Common Integration Framework for ServiceNow</h1>
 
-**CIF** is a **ServiceNow** scoped application (`acn_cif`) that lets admins to define,
-run and monitor integrations between **ServiceNow** and external systems **by configuration**:
-interface profiles, messages, attributes, trigger rules, mappings and transformations,
-instead of custom code per interface.
+CIF is a ServiceNow scoped application (`acn_cif`) that lets administrators define, run and monitor integrations
+between ServiceNow and external systems **by configuration**: interface profiles, messages, attributes, trigger
+rules, mappings and transformations, instead of custom code per interface.
 
-**CIF** works together with **Pontis**, an Apache Karaf / Apache Camel backend (repository
-[`fabricsm-lab/Pontis`](https://github.com/fabricsm-lab/Pontis)) that connects to the
-external systems and able to orchestrate different type of actions.
-There is no MID Server needed, either in this design or in the future deliveries around the solution.
+CIF works together with **Pontis**, an Apache Karaf / Apache Camel backend (repository
+[`fabricsm-lab/Pontis`](https://github.com/fabricsm-lab/Pontis)) that connects to the external systems.
+There is no MID Server in the design.
 
 ### How it works
 
@@ -29,9 +27,7 @@ flowchart LR
     class EXT ext
 ```
 
-**Asynchronous message** (the main flow). Pontis pulls the work from the instance over HTTPS, 
-so this channel needs no inbound connection to **Pontis**. Synchronous messages (forms, lookups) 
-go directly from **ServiceNow** to the **Pontis** HTTPS endpoint and are answered in the same call.
+**Asynchronous message** (the main flow). Pontis pulls the work from the instance over HTTPS 443, so this channel needs no inbound connection to Pontis. Synchronous messages (forms, lookups) go directly from ServiceNow to the Pontis HTTPS endpoint and are answered in the same call.
 
 ```mermaid
 sequenceDiagram
@@ -81,7 +77,11 @@ Every developer works on their own Personal Developer Instance (PDI); this repos
    URL `https://github.com/fabricsm-lab/CIF.git`, branch `main`, the credential above.
    Do **not** install the application from an update set on a developer PDI.
 4. Log in to your PDI directly at least once a week – inactive PDIs are reclaimed. API traffic (Pontis heartbeat,
-   SMEasy commands) doesn't count as activity to waekup the insatnce.
+   SMEasy commands) does not count as activity.
+
+**Pontis** is not built by CIF developers, **Pontis** environment might be used by each developer for various tests,
+that means every PDI is going to be paired with a **Pontis** node, running the latest **Pontis** release
+([`CONTRIBUTING.md`](CONTRIBUTING.md) section 4).
 
 New team member, or a PDI that was reclaimed and must be rebuilt: see
 [`CONTRIBUTING.md`](CONTRIBUTING.md) sections 2 and 3.
