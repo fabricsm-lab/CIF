@@ -36,7 +36,7 @@
         <read_only>false</read_only>
         <read_only_option/>
         <read_roles/>
-        <reference display_value="" name="acn_cif_acn_cif_profile">acn_cif_acn_cif_profile</reference>
+        <reference display_value="" name="acn_cif_acn_cif_agent">acn_cif_acn_cif_agent</reference>
         <reference_cascade_rule/>
         <reference_floats>false</reference_floats>
         <reference_key/>
@@ -54,7 +54,7 @@
         <sys_scope display_value="Common Integration Framework">abe5473a360a43b9be81d6b13750cc7e</sys_scope>
         <sys_update_name>sys_dictionary_acn_cif_acn_cif_profile_agent</sys_update_name>
         <sys_updated_by>admin</sys_updated_by>
-        <sys_updated_on>2026-12-11 17:48:22</sys_updated_on>
+        <sys_updated_on>2026-12-11 20:21:24</sys_updated_on>
         <table_reference>false</table_reference>
         <text_index>false</text_index>
         <unique>false</unique>
