@@ -1,7 +1,7 @@
 # CIF – Common Integration Framework for ServiceNow
 
-**CIF** is a **ServiceNow** scoped application (`acn_cif`) that lets administrators define, 
-run and monitor integrations between ServiceNow and external systems **by configuration**: 
+**CIF** is a **ServiceNow** scoped application (`acn_cif`) that lets admins to define, 
+run and monitor integrations between **ServiceNow** and external systems **by configuration**: 
 interface profiles, messages, attributes, trigger rules, mappings and transformations, 
 instead of custom code per interface.
 
@@ -27,7 +27,7 @@ flowchart LR
     class EXT ext
 ```
 
-ss**Asynchronous message** (the main flow). **Pontis** pulls the work from the instance over HTTPS, 
+**Asynchronous message** (the main flow). **Pontis** pulls the work from the instance over HTTPS, 
 so this channel needs no inbound connection to **Pontis**. Synchronous messages (forms, lookups) 
 go directly from **ServiceNow** to the **Pontis** HTTPS endpoint and are answered in the same call.
 
