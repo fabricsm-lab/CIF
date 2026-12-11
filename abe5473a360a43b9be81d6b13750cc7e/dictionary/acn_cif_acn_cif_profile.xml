@@ -1,3 +1,27 @@
 <?xml version="1.0" encoding="UTF-8"?><database>
-    <element attributes="enforce_dot_walk_cross_scope_access=true" db_object_id="ae8eb39a4749df905ff744c0806d4364" label="Interface Profile" max_length="40" name="acn_cif_acn_cif_profile" type="collection"/>
+    <element attributes="enforce_dot_walk_cross_scope_access=true" db_object_id="ae8eb39a4749df905ff744c0806d4364" label="Interface Profile" max_length="40" name="acn_cif_acn_cif_profile" type="collection">
+        <element label="Interface ID" max_length="40" name="interface_id" type="string"/>
+        <element label="Target Tables" max_length="1000" name="target_tables" type="string"/>
+        <element label="Name" mandatory="true" max_length="40" name="name" type="string"/>
+        <element choice="3" default="inactive" label="Status" mandatory="true" max_length="255" name="status" type="choice">
+            <choice>
+                <element inactive_on_update="false" label="Inactive" sequence="1" value="inactive"/>
+                <element inactive_on_update="false" label="Active" sequence="0" value="active"/>
+            </choice>
+        </element>
+        <element label="Agent" mandatory="true" max_length="32" name="agent" reference="acn_cif_acn_cif_agent" type="reference"/>
+        <element label="Description" max_length="1000" name="description" type="string"/>
+        <element choice="3" default="development" label="Configuration Profile" max_length="255" name="configuration_profile" type="choice">
+            <choice>
+                <element inactive_on_update="false" label="Pre-Production" sequence="1" value="preproduction"/>
+                <element inactive_on_update="false" label="Production" sequence="0" value="production"/>
+                <element inactive_on_update="false" label="Development" sequence="3" value="development"/>
+                <element inactive_on_update="false" label="Simulator" sequence="4" value="simulator"/>
+                <element inactive_on_update="false" label="Testing" sequence="2" value="testing"/>
+            </choice>
+        </element>
+        <index name="index">
+            <element name="agent"/>
+        </index>
+    </element>
 </database>
