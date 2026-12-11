@@ -1,3 +1,0 @@
-<?xml version="1.0" encoding="UTF-8"?><database>
-    <element attributes="enforce_dot_walk_cross_scope_access=true" db_object_id="3c899f564705df905ff744c0806d434c" label="Integration Template" max_length="40" name="acn_cif_acn_cif_template" type="collection"/>
-</database>

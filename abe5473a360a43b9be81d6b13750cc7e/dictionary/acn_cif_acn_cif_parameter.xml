@@ -1,3 +1,0 @@
-<?xml version="1.0" encoding="UTF-8"?><database>
-    <element attributes="enforce_dot_walk_cross_scope_access=true" db_object_id="1757db124705df905ff744c0806d4321" label="Connector Parameter" max_length="40" name="acn_cif_acn_cif_parameter" type="collection"/>
-</database>

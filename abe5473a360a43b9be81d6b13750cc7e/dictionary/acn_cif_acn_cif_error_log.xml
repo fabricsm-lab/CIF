@@ -1,3 +1,0 @@
-<?xml version="1.0" encoding="UTF-8"?><database>
-    <element attributes="enforce_dot_walk_cross_scope_access=true" db_object_id="726ad31a4705df905ff744c0806d43b6" label="Error Log" max_length="40" name="acn_cif_acn_cif_error_log" type="collection"/>
-</database>

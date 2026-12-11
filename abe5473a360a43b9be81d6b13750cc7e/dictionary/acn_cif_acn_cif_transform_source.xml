@@ -1,3 +1,0 @@
-<?xml version="1.0" encoding="UTF-8"?><database>
-    <element attributes="enforce_dot_walk_cross_scope_access=true" db_object_id="6719df164705df905ff744c0806d43f5" label="Transform Source" max_length="40" name="acn_cif_acn_cif_transform_source" type="collection"/>
-</database>

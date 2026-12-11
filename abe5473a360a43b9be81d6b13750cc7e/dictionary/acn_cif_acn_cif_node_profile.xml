@@ -1,3 +1,0 @@
-<?xml version="1.0" encoding="UTF-8"?><database>
-    <element attributes="enforce_dot_walk_cross_scope_access=true" db_object_id="c60bdb5a4705df905ff744c0806d43d3" label="Node Profile" max_length="40" name="acn_cif_acn_cif_node_profile" type="collection"/>
-</database>
