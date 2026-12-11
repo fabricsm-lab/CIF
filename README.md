@@ -1,13 +1,15 @@
-# CIF – Common Integration Framework for ServiceNow
+<p align="center"><img src="CIF-Logo.jpg" alt="CIF logo" width="160"></p>
 
-**CIF** is a **ServiceNow** scoped application (`acn_cif`) that lets admins to define, 
-run and monitor integrations between **ServiceNow** and external systems **by configuration**: 
-interface profiles, messages, attributes, trigger rules, mappings and transformations, 
+<h1 align="center">CIF - Common Integration Framework for ServiceNow</h1>
+
+**CIF** is a **ServiceNow** scoped application (`acn_cif`) that lets admins to define,
+run and monitor integrations between **ServiceNow** and external systems **by configuration**:
+interface profiles, messages, attributes, trigger rules, mappings and transformations,
 instead of custom code per interface.
 
 **CIF** works together with **Pontis**, an Apache Karaf / Apache Camel backend (repository
-[`fabricsm-lab/Pontis`](https://github.com/fabricsm-lab/Pontis)) that connects to the 
-external systems and able to orchestrate different type of actions. 
+[`fabricsm-lab/Pontis`](https://github.com/fabricsm-lab/Pontis)) that connects to the
+external systems and able to orchestrate different type of actions.
 There is no MID Server needed, either in this design or in the future deliveries around the solution.
 
 ### How it works
@@ -27,7 +29,7 @@ flowchart LR
     class EXT ext
 ```
 
-**Asynchronous message** (the main flow). **Pontis** pulls the work from the instance over HTTPS, 
+**Asynchronous message** (the main flow). Pontis pulls the work from the instance over HTTPS, 
 so this channel needs no inbound connection to **Pontis**. Synchronous messages (forms, lookups) 
 go directly from **ServiceNow** to the **Pontis** HTTPS endpoint and are answered in the same call.
 
@@ -47,6 +49,7 @@ sequenceDiagram
     P->>C: complete (response envelope)
     C->>R: response mapping updates the record
 ```
+
 ## Contents of this repository
 
 | Path | Content |
@@ -55,7 +58,7 @@ sequenceDiagram
 | `sn_source_control.properties` | ServiceNow source control settings – do not edit. |
 | `docs/` | Team documentation (guides, test scenarios, design notes). |
 | `.github/` | Issue and pull request templates. |
-| `README.md`, `CONTRIBUTING.md`, `LICENSE.txt` | This file, the contribution rules and the license (LGPL 2.1). |
+| `README.md`, `CONTRIBUTING.md`, `LICENSE.txt`, `CIF-Logo.jpg` | This file, the contribution rules, the license (LGPL 2.1) and the logo. |
 
 ## Specifications
 
@@ -77,7 +80,11 @@ Every developer works on their own Personal Developer Instance (PDI); this repos
 3. **Import the application** – *ServiceNow Studio → Import from source control*:
    URL `https://github.com/fabricsm-lab/CIF.git`, branch `main`, the credential above.
    Do **not** install the application from an update set on a developer PDI.
-4. Log in to your PDI directly at least once a week – inactive PDIs are reclaimed.
+4. Log in to your PDI directly at least once a week – inactive PDIs are reclaimed. API traffic (Pontis heartbeat,
+   SMEasy commands) doesn't count as activity to waekup the insatnce.
+
+New team member, or a PDI that was reclaimed and must be rebuilt: see
+[`CONTRIBUTING.md`](CONTRIBUTING.md) sections 2 and 3.
 
 ## How we work
 

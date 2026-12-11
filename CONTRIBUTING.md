@@ -14,14 +14,53 @@ repository as the single source of truth.
 5. Log in to your PDI directly at least once a week (inactive PDIs are reclaimed). Commit daily – work that is
    only on a PDI can be lost.
 
-## 2. Picking up a story
+## 2. Joining the team (new member)
+
+**Owner of the organization**
+1. Invite the new member to `fabricsm-lab` (*People → Invite member*) and give write access to `CIF`
+   (and `Pontis` if needed). Two-factor authentication is mandatory in the organization.
+2. Assign a lane for the first sprint and a buddy for the first story.
+3. Ask the Karaf administrator for a Pontis node on the shared host (port and agent name, e.g. `karaf.dev6`).
+
+**New member**
+1. Accept the invitation; enable 2FA on GitHub.
+2. Create a ServiceNow developer account at <https://developer.servicenow.com> and request a PDI on the
+   **same release as the integration PDI** (ask the team which one).
+3. Do the steps of section 1 (token, credential, *Import from source control*, weekly login).
+4. Give yourself the roles `acn_cif.admin` and `acn_cif.backend_admin` on the PDI.
+5. Pair your PDI with your Pontis node: the Karaf administrator runs `acn:pairing-code --instance <your PDI URL>`
+   and gives you the code; on the PDI open the agent, *Pair backend*, enter the node URL and the code.
+   (Available once feature F3 is delivered; until then work without a node.)
+6. Read `README.md`, this file and the specifications; take your first story together with your buddy.
+
+## 3. When a PDI is reclaimed or must be rebuilt
+
+What is lost with a PDI: everything that was **not committed** from Studio, test data, credentials and the
+pairing with the **Pontis** node. Everything committed is safe in this repository – including unfinished feature
+branches.
+
+1. Request a new PDI on the same release (the instance name may change).
+2. Create a new GitHub token named after the new PDI; revoke the token of the old PDI
+   (<https://github.com/settings/personal-access-tokens>).
+3. Create the credential and *Import from source control* (section 1).
+4. If a story was in progress: *Source control → Switch branch → feature/<your branch>* and continue.
+   Uncommitted work of the old PDI cannot be recovered – redo it.
+5. Recreate your test data (demo data of the application is installed with it; anything else is yours to redo).
+6. Pontis node: the Karaf administrator revokes the old pairing (`acn:pairing-revoke`) and generates a new code
+   for the new instance (`acn:pairing-code --instance <new PDI URL>`); pair again from the agent form.
+
+Prevention: commit at least daily (small commits on your feature branch are fine) and log in to your PDI directly
+at least once a week. API traffic – the Pontis heartbeat, SMEasy commands, integrations – does **not** count as
+activity.
+
+## 4. Picking up a story
 
 1. Take a story of the current sprint (filter `is:open type:Story label:sprint-<n>`), preferably from your lane
    (`label:lane-<X>`). Read *What to build*, *Acceptance criteria* and *Parallel work*.
 2. Assign it to yourself and move it to **In progress** in the Project.
 3. Ask in the story (comment) if anything is unclear – do not guess on contract or data model questions.
 
-## 3. Branches
+## 5. Branches
 
 - One story = one branch, created from an up-to-date `main` in ServiceNow Studio:
   1. *Source control → Switch branch → `main`*, then *Apply remote changes*;
@@ -30,13 +69,13 @@ repository as the single source of truth.
 - Never commit directly to `main`.
 - Only one branch is active on a PDI. Before switching branches, commit or stash your local changes.
 
-## 4. Commits
+## 6. Commits
 
 - Commit from Studio (*Source control → Commit changes*) several times a day.
 - Message: `<story> <what changed>` – e.g. `S1.2 add profile columns and interface_id validation`.
 - Check the file list before committing: only records of your story, nothing unrelated.
 
-## 5. Pull requests
+## 7. Pull requests
 
 1. On GitHub: *Compare & pull request* → base `main`.
 2. Title: `<story> <story title>`; description: what was done, how it was tested, `Closes #<issue number>`.
@@ -47,14 +86,14 @@ repository as the single source of truth.
 
 Keep branches short-lived (1–3 days). The longer a branch lives, the more likely a conflict.
 
-## 6. Staying in sync
+## 8. Staying in sync
 
 - Every morning, and before every new branch: `main` + *Apply remote changes*.
 - Need something that was merged to `main` while you are on a feature branch? On GitHub, *Update branch* on your
   pull request (or merge `main` into your branch), then *Apply remote changes* on your PDI.
 - Files added directly on GitHub (docs, templates): *Apply remote changes* before your next commit.
 
-## 7. Who changes what
+## 9. Who changes what
 
 - **Data model** (tables, columns, choices, indexes): only the owner of the data model lane, or with their agreement.
 - **Shared Script Includes** (`CIFApi`, `CIFBackendClient`, outbound pipeline interfaces): signature changes are
@@ -63,14 +102,14 @@ Keep branches short-lived (1–3 days). The longer a branch lives, the more like
 - **Outside the scope `acn_cif`** (global business rules, system settings): not tracked by Git; agree first and
   document it in the story.
 
-## 8. Do not edit by hand
+## 10. Do not edit by hand
 
 - The application folder `abe5473a360a43b9be81d6b13750cc7e/` and `sn_source_control.properties` are written by
   ServiceNow. Change them only through Studio.
 - Merge conflicts in these files: resolve them together with the other developer, keep one version of the record,
   then *Apply remote changes* on both PDIs and check the result.
 
-## 9. Definition of done
+## 11. Definition of done
 
 - [ ] Acceptance criteria of the story pass.
 - [ ] Tests of the story added (ATF) or a documented manual test in the PR.
@@ -78,7 +117,7 @@ Keep branches short-lived (1–3 days). The longer a branch lives, the more like
 - [ ] Merged to `main` through a reviewed PR; story closed.
 - [ ] Specification updated if the design changed (`res/cif/*.md` in Pontis, decision recorded).
 
-## 10. Security
+## 12. Security
 
 - No passwords, tokens, client data or instance URLs with credentials in the application, commits, issues or
   screenshots.
