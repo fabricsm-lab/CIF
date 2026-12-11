@@ -1,0 +1,3 @@
+<?xml version="1.0" encoding="UTF-8"?><database>
+    <element attributes="enforce_dot_walk_cross_scope_access=true" db_object_id="ae8eb39a4749df905ff744c0806d4364" label="Interface Profile" max_length="40" name="acn_cif_acn_cif_profile" type="collection"/>
+</database>
